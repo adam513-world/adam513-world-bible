@@ -131,6 +131,63 @@
     box-shadow:0 1px 3px rgba(0,0,0,.16);
   }
 
+  /* ---------- 크게 보기 (카드 이미지) ---------- */
+  button.fig{
+    width:100%;margin:0;padding:0;border:0;appearance:none;
+    background:var(--cream-deep);font:inherit;color:inherit;
+    cursor:zoom-in;-webkit-tap-highlight-color:transparent;
+  }
+  button.fig:focus-visible{outline:3px solid rgba(201,162,39,.9);outline-offset:3px}
+  .fig img{pointer-events:none}
+  .zoom-hint{
+    position:absolute;right:10px;bottom:10px;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:6px 11px;border-radius:999px;
+    background:rgba(18,30,30,.6);color:#FBF6EA;
+    border:1px solid rgba(255,255,255,.24);
+    font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    transition:background .15s ease;
+  }
+  button.fig:hover .zoom-hint,button.fig:focus-visible .zoom-hint{background:rgba(18,30,30,.82)}
+
+  /* ---------- 전체 화면 크게 보기 ---------- */
+  .lb{
+    position:fixed;inset:0;z-index:80;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(14px,3vw,36px);
+    background:rgba(14,24,24,.93);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .lb[hidden]{display:none}
+  .lb__stage{
+    margin:0;max-width:100%;max-height:100%;
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .lb__img{
+    max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);
+    width:auto;height:auto;border-radius:12px;background:#12201F;
+    box-shadow:0 30px 70px -24px rgba(0,0,0,.85);
+  }
+  .lb__cap{
+    margin:0;text-align:center;color:rgba(251,246,234,.92);
+    font-size:13.5px;line-height:1.5;letter-spacing:.01em;
+  }
+  .lb__cap small{display:block;margin-top:3px;color:rgba(251,246,234,.55);font-size:11.5px}
+  .lb__title{font-weight:600}
+  .lb__close{
+    position:absolute;top:calc(12px + env(safe-area-inset-top,0px));
+    right:calc(12px + env(safe-area-inset-right,0px));
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.14);color:#FBF6EA;
+    border:1px solid rgba(255,255,255,.34);
+    font-family:var(--sans);font-size:26px;line-height:1;cursor:pointer;
+    transition:background .15s ease;
+  }
+  .lb__close:hover{background:rgba(255,255,255,.26)}
+  .lb__close:focus-visible{outline:3px solid rgba(201,162,39,.9);outline-offset:2px}
+  html.lb-open,body.lb-open{overflow:hidden}
+
   .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px}
   .card h3{
     font-family:var(--serif);font-size:20px;line-height:1.45;margin:0;
@@ -262,10 +319,11 @@
       <div class="cards">
         <!-- 테마 1 -->
         <article class="card">
-          <div class="fig fig--cover">
+          <button class="fig fig--cover" type="button" data-zoom aria-label="고요한 성탄 바탕화면 크게 보기">
             <img src="./2026-12_01_quiet_christmas_cover.jpg" alt="고요한 성탄 · 2026년 12월 시편 달력 바탕화면 미리보기" loading="lazy" width="1600" height="900">
             <span class="pill">무료 · 바로 내려받기</span>
-          </div>
+            <span class="zoom-hint" aria-hidden="true">🔍 크게 보기</span>
+          </button>
           <div class="card-body">
             <h3>고요한 성탄</h3>
             <p class="verse">“내가 평안히 눕고 자기도 하리니 나를 안전히 거하게 하시는 이는 오직 여호와시니이다”<span class="ref">시편 4:8 · 개역한글</span></p>
@@ -276,10 +334,11 @@
 
         <!-- 테마 2 -->
         <article class="card">
-          <div class="fig fig--cover">
+          <button class="fig fig--cover" type="button" data-zoom aria-label="밤을 지키시는 손 바탕화면 크게 보기">
             <img src="./2026-12_02_held_through_night_cover.jpg" alt="밤을 지키시는 손 · 2026년 12월 시편 달력 바탕화면 미리보기" loading="lazy" width="1200" height="1200">
             <span class="pill">무료 · 바로 내려받기</span>
-          </div>
+            <span class="zoom-hint" aria-hidden="true">🔍 크게 보기</span>
+          </button>
           <div class="card-body">
             <h3>밤을 지키시는 손</h3>
             <p class="verse">“내가 누워 자고 깨었으니 여호와께서 나를 붙드심이로다”<span class="ref">시편 3:5 · 개역한글</span></p>
@@ -290,10 +349,11 @@
 
         <!-- 테마 3 -->
         <article class="card">
-          <div class="fig fig--cover">
+          <button class="fig fig--cover" type="button" data-zoom aria-label="평안이 오는 새벽 바탕화면 크게 보기">
             <img src="./2026-12_03_stillness_at_dawn_cover.jpg" alt="평안이 오는 새벽 · 2026년 12월 시편 달력 바탕화면 미리보기" loading="lazy" width="1200" height="1200">
             <span class="pill">무료 · 바로 내려받기</span>
-          </div>
+            <span class="zoom-hint" aria-hidden="true">🔍 크게 보기</span>
+          </button>
           <div class="card-body">
             <h3>평안이 오는 새벽</h3>
             <p class="verse">“실로 내가 내 심령으로 고요하고 평온케 하기를 젖 뗀 아이가 그 어미 품에 있음 같게 하였나니 내 중심이 젖 뗀 아이와 같도다”<span class="ref">시편 131:2 · 개역한글</span></p>
@@ -366,5 +426,71 @@
   </div>
 </footer>
 
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="바탕화면 크게 보기" hidden>
+  <button class="lb__close" type="button" aria-label="크게 보기 닫기">×</button>
+  <figure class="lb__stage">
+    <img class="lb__img" id="lightbox-img" alt="">
+    <figcaption class="lb__cap">
+      <span class="lb__title" id="lightbox-title"></span>
+      <small id="lightbox-note"></small>
+    </figcaption>
+  </figure>
+</div>
+
+<script>
+  // 카드의 바탕화면 이미지를 누르면 전체 화면으로 크게 봅니다.
+  (function () {
+    var lb = document.getElementById('lightbox');
+    if (!lb) return;
+    var lbImg = document.getElementById('lightbox-img');
+    var lbTitle = document.getElementById('lightbox-title');
+    var lbNote = document.getElementById('lightbox-note');
+    var closeBtn = lb.querySelector('.lb__close');
+    var triggers = document.querySelectorAll('[data-zoom]');
+    var lastFocus = null;
+
+    function open(btn) {
+      var img = btn.querySelector('img');
+      if (!img || !img.getAttribute('src')) return;
+      var card = btn.closest('.card');
+      var title = card ? card.querySelector('h3') : null;
+      var ref = card ? card.querySelector('.verse .ref') : null;
+      lastFocus = btn;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      lbTitle.textContent = title ? title.textContent : '';
+      lbNote.textContent = (ref ? ref.textContent + ' · ' : '') + '바깥을 누르거나 ESC 키로 닫기';
+      lb.hidden = false;
+      document.documentElement.classList.add('lb-open');
+      document.body.classList.add('lb-open');
+      var sbw = window.innerWidth - document.documentElement.clientWidth;
+      if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
+      closeBtn.focus();
+    }
+
+    function close() {
+      lb.hidden = true;
+      lbImg.removeAttribute('src');
+      document.documentElement.classList.remove('lb-open');
+      document.body.classList.remove('lb-open');
+      document.body.style.paddingRight = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    Array.prototype.forEach.call(triggers, function (btn) {
+      btn.addEventListener('click', function () { open(btn); });
+    });
+
+    lb.addEventListener('click', function (e) {
+      if (e.target === lbImg) return;
+      close();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); }
+    });
+  })();
+</script>
 </body>
 </html>
