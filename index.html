@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>틈나면 아멘 · 무료 말씀 바탕화면 &amp; 나눔 카드</title>
-<meta name="description" content="틈나면 아멘 구독자를 위한 무료 시편 바탕화면과 카톡 나눔 카드. 로그인도 결제도 없이 바로 내려받으세요.">
+<meta name="description" content="틈나면 아멘 구독자를 위한 무료 시편 바탕화면. 2026년 12월 시편 달력 3테마를 로그인도 결제도 없이 바로 내려받으세요.">
 <link rel="canonical" href="https://adam513-world.github.io/adam513-world-bible/">
 <meta name="theme-color" content="#FAF7F2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="틈나면 아멘">
 <meta property="og:title" content="틈나면 아멘 · 무료 말씀 바탕화면 &amp; 나눔 카드">
-<meta property="og:description" content="하루 1분, 말씀과 기도로 마음을 지킵니다. 구독자를 위한 무료 시편 바탕화면과 카톡 나눔 카드.">
+<meta property="og:description" content="하루 1분, 말씀과 기도로 마음을 지킵니다. 구독자를 위한 무료 12월 시편 달력 바탕화면 3테마.">
 <meta property="og:url" content="https://adam513-world.github.io/adam513-world-bible/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -44,6 +44,7 @@
   .skip:focus{left:0}
 
   .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  .wrap--wide{max-width:960px}
   .narrow{max-width:620px}
 
   /* ---------- hero ---------- */
@@ -112,55 +113,49 @@
   .section-lead em{font-style:normal;color:var(--sage);font-weight:600}
 
   /* ---------- cards ---------- */
-  .cards{display:grid;gap:16px;grid-template-columns:1fr}
+  .cards{display:grid;gap:18px;grid-template-columns:1fr}
   .card{
     display:flex;flex-direction:column;
     background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
     box-shadow:0 1px 1px rgba(34,57,58,.04),0 18px 34px -30px rgba(34,57,58,.55);
   }
-  .fig{position:relative;display:flex;align-items:center;justify-content:center;background:var(--cream-deep)}
-  .fig img{width:100%;height:100%;object-fit:cover}
-  .mock{
-    width:100%;height:100%;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:6px;color:#F6F1E4;text-align:center;
-  }
-  .mock b{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;letter-spacing:.06em}
-  .mock i{font-style:normal;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.82}
-  .mock hr{width:26px;height:1px;border:0;background:rgba(246,241,228,.55);margin:8px 0 4px}
-  .mock small{font-size:10.5px;letter-spacing:.08em;opacity:.85}
+  .fig{position:relative;display:block;background:var(--cream-deep)}
+  .fig img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .fig--cover{aspect-ratio:4/3}
 
-  .fig--phone{aspect-ratio:9/13;
-    background:linear-gradient(165deg,#3C5C5A 0%,#2F4F4F 46%,#22393A 100%)}
-  .fig--desk{aspect-ratio:16/10;
-    background:linear-gradient(120deg,#2A4343 0%,#3E5B52 55%,#6E7B57 100%)}
-  .fig--card{aspect-ratio:16/11;
-    background:linear-gradient(140deg,#F7EFDE 0%,#EFE3CB 60%,#E4D3AE 100%)}
-  .fig--card .mock{color:#4A3C12}
-  .fig--card .mock hr{background:rgba(74,60,18,.35)}
-  .fig--phone .mock b,.fig--desk .mock b{color:var(--gold-soft)}
-  .fig--card .mock b{color:#8C6E12;font-size:46px}
-
-  .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px}
-  .badge{
-    align-self:flex-start;display:inline-block;padding:4px 11px;border-radius:999px;
-    background:var(--cream-deep);color:#7A6A3A;
-    font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  .pill{
+    position:absolute;left:12px;top:12px;
+    display:inline-block;padding:5px 12px;border-radius:999px;
+    background:rgba(255,255,255,.93);color:#2C5A3C;
+    font-size:11.5px;font-weight:700;letter-spacing:.03em;
+    box-shadow:0 1px 3px rgba(0,0,0,.16);
   }
-  .badge--ready{background:#EDF3EC;color:#2C5A3C}
+
+  .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px}
   .card h3{
-    font-family:var(--serif);font-size:19px;line-height:1.5;margin:0;
+    font-family:var(--serif);font-size:20px;line-height:1.45;margin:0;
     color:var(--sage-deep);letter-spacing:-0.01em;
   }
-  .card .meta{margin:0;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
-  .card p.desc{margin:0;font-size:14.5px;line-height:1.72;color:#4E5654}
-  .card .dl-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .dl{
-    display:inline-flex;align-items:center;gap:7px;
-    padding:11px 18px;border-radius:999px;text-decoration:none;
-    background:var(--gold);color:#231d05;font-size:14px;font-weight:700;line-height:1;
+  .verse{
+    margin:0;font-family:var(--serif);font-size:14.8px;line-height:1.75;
+    color:#4A5452;letter-spacing:-0.005em;
   }
-  .dl--soft{background:transparent;color:var(--sage);border:1px solid rgba(47,79,79,.3)}
-  .soon{font-size:13px;color:#8A9290;letter-spacing:.01em}
+  .verse .ref{
+    display:block;margin-top:7px;
+    font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.05em;
+    color:#9A7A14;
+  }
+  .dl{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:13px 18px;border-radius:999px;text-decoration:none;
+    background:var(--gold);color:#231d05;font-size:13.8px;font-weight:700;line-height:1.2;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 8px 18px -12px rgba(201,162,39,.95);
+  }
+  .dl:hover{transform:translateY(-1px)}
+  .dl:active{transform:translateY(0)}
+  .dl--block{display:flex;width:100%;margin-top:auto;border-radius:14px;text-align:center;white-space:normal}
+  .card .meta{margin:0;font-size:11.8px;color:var(--muted);letter-spacing:.02em;text-align:center}
 
   .note{
     display:flex;gap:10px;align-items:flex-start;
@@ -222,9 +217,10 @@
   @media (min-width:700px){
     body{font-size:17.5px}
     .cards{grid-template-columns:repeat(3,1fr);gap:14px}
-    .card-body{padding:18px 18px 20px}
+    .card-body{padding:16px 16px 18px;gap:9px}
     .card h3{font-size:17.5px}
-    .fig--phone{aspect-ratio:4/5}
+    .verse{font-size:13.4px;line-height:1.7}
+    .dl{font-size:12.6px;padding:12px 12px}
     section{padding:60px 0}
   }
   @media (prefers-reduced-motion:reduce){
@@ -255,89 +251,61 @@
 
 <main>
   <section id="gift">
-    <div class="wrap">
+    <div class="wrap wrap--wide">
       <p class="eyebrow">Free Gift</p>
       <h2>이달의 무료 선물</h2>
       <p class="section-lead">
-        구독자분들을 위해 직접 만든 말씀 바탕화면과 카톡 나눔 카드입니다.
+        구독자분들을 위해 직접 만든 12월 시편 달력 바탕화면입니다. 세 가지 테마 중 마음에 드는 것을 골라
         버튼 한 번으로 <em>내 폰과 컴퓨터에 바로 저장</em>하세요.
       </p>
 
       <div class="cards">
-        <!-- 폰 바탕화면 -->
-        <article class="card" data-preview="./assets/2026-12/preview-mobile.png">
-          <div class="fig fig--phone">
-            <div class="mock" aria-hidden="true">
-              <b>12</b>
-              <i>December 2026</i>
-              <hr>
-              <small>시편 말씀 한 줄</small>
-            </div>
-            <img data-preview alt="2026년 12월 시편 바탕화면 미리보기" loading="lazy" hidden>
+        <!-- 테마 1 -->
+        <article class="card">
+          <div class="fig fig--cover">
+            <img src="./2026-12_01_quiet_christmas_cover.jpg" alt="고요한 성탄 · 2026년 12월 시편 달력 바탕화면 미리보기" loading="lazy" width="1600" height="900">
+            <span class="pill">무료 · 바로 내려받기</span>
           </div>
           <div class="card-body">
-            <span class="badge">준비 중</span>
-            <h3>폰 바탕화면 · 12월 시편</h3>
-            <p class="meta">1080 × 1920 PNG</p>
-            <p class="desc">잠금화면에 꼭 맞는 세로형. 시편 말씀 한 줄과 12월 달력을 담았습니다.</p>
-            <div class="dl-row">
-              <a class="dl" data-file="./assets/2026-12/wallpaper-mobile.png" download hidden>내려받기</a>
-              <span class="soon">곧 올라옵니다</span>
-            </div>
+            <h3>고요한 성탄</h3>
+            <p class="verse">“내가 평안히 눕고 자기도 하리니 나를 안전히 거하게 하시는 이는 오직 여호와시니이다”<span class="ref">시편 4:8 · 개역한글</span></p>
+            <a class="dl dl--block" href="./2026-12_01_quiet_christmas.zip" download>다운로드 (PC 4K·FHD + 모바일 ZIP)</a>
+            <p class="meta">PNG 3장 · ZIP 10.4MB</p>
           </div>
         </article>
 
-        <!-- PC 바탕화면 -->
-        <article class="card" data-preview="./assets/2026-12/preview-desktop.png">
-          <div class="fig fig--desk">
-            <div class="mock" aria-hidden="true">
-              <b>12</b>
-              <i>December 2026</i>
-              <hr>
-              <small>아이콘 자리를 비워 둔 가로형</small>
-            </div>
-            <img data-preview alt="2026년 12월 시편 PC 바탕화면 미리보기" loading="lazy" hidden>
+        <!-- 테마 2 -->
+        <article class="card">
+          <div class="fig fig--cover">
+            <img src="./2026-12_02_held_through_night_cover.jpg" alt="밤을 지키시는 손 · 2026년 12월 시편 달력 바탕화면 미리보기" loading="lazy" width="1200" height="1200">
+            <span class="pill">무료 · 바로 내려받기</span>
           </div>
           <div class="card-body">
-            <span class="badge">준비 중</span>
-            <h3>PC 바탕화면 · 12월 시편</h3>
-            <p class="meta">4K · FHD PNG</p>
-            <p class="desc">큰 화면에서도 글씨가 또렷한 가로형. 왼쪽 아이콘 자리를 비워 두었습니다.</p>
-            <div class="dl-row">
-              <a class="dl" data-file="./assets/2026-12/wallpaper-desktop-4k.png" download hidden>4K 받기</a>
-              <a class="dl dl--soft" data-file="./assets/2026-12/wallpaper-desktop-fhd.png" download hidden>FHD 받기</a>
-              <span class="soon">곧 올라옵니다</span>
-            </div>
+            <h3>밤을 지키시는 손</h3>
+            <p class="verse">“내가 누워 자고 깨었으니 여호와께서 나를 붙드심이로다”<span class="ref">시편 3:5 · 개역한글</span></p>
+            <a class="dl dl--block" href="./2026-12_02_held_through_night.zip" download>다운로드 (PC 4K·FHD + 모바일 ZIP)</a>
+            <p class="meta">PNG 3장 · ZIP 4.7MB</p>
           </div>
         </article>
 
-        <!-- 카톡 나눔 카드 -->
-        <article class="card" data-preview="./assets/2026-12/preview-card.png">
-          <div class="fig fig--card">
-            <div class="mock" aria-hidden="true">
-              <b>말씀</b>
-              <i>Sharing Card</i>
-              <hr>
-              <small>매주 새 테마</small>
-            </div>
-            <img data-preview alt="카톡 말씀 나눔 카드 미리보기" loading="lazy" hidden>
+        <!-- 테마 3 -->
+        <article class="card">
+          <div class="fig fig--cover">
+            <img src="./2026-12_03_stillness_at_dawn_cover.jpg" alt="평안이 오는 새벽 · 2026년 12월 시편 달력 바탕화면 미리보기" loading="lazy" width="1200" height="1200">
+            <span class="pill">무료 · 바로 내려받기</span>
           </div>
           <div class="card-body">
-            <span class="badge">준비 중</span>
-            <h3>카톡 나눔 카드</h3>
-            <p class="meta">정사각 이미지 · 매주 새로</p>
-            <p class="desc">아침 인사처럼 보내기 좋은 카드. 주마다 새 말씀으로 바뀝니다.</p>
-            <div class="dl-row">
-              <a class="dl" data-file="./assets/cards/latest.png" download hidden>내려받기</a>
-              <span class="soon">곧 올라옵니다</span>
-            </div>
+            <h3>평안이 오는 새벽</h3>
+            <p class="verse">“실로 내가 내 심령으로 고요하고 평온케 하기를 젖 뗀 아이가 그 어미 품에 있음 같게 하였나니 내 중심이 젖 뗀 아이와 같도다”<span class="ref">시편 131:2 · 개역한글</span></p>
+            <a class="dl dl--block" href="./2026-12_03_stillness_at_dawn.zip" download>다운로드 (PC 4K·FHD + 모바일 ZIP)</a>
+            <p class="meta">PNG 3장 · ZIP 4.8MB</p>
           </div>
         </article>
       </div>
 
       <p class="note">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.9L6.7 20l1-6L3.4 9.9l6-.9z" fill="none" stroke="#9A7A14" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        <span>새 선물은 <strong>이 페이지에 바로</strong> 올라갑니다. 준비되는 대로 채널 영상에서 가장 먼저 알려드려요. 파일이 올라오면 위 카드의 <strong>내려받기</strong> 버튼이 열립니다.</span>
+        <span>세 테마 모두 <strong>PC 4K(3840×2160) · FHD(1920×1080) · 모바일(1080×1920)</strong> PNG가 한 ZIP에 담겨 있습니다. PC는 왼쪽 아이콘 자리, 모바일은 위쪽 잠금화면 시계 자리를 비워 두었습니다. 새 선물은 이 페이지에 바로 올라갑니다.</span>
       </p>
     </div>
   </section>
@@ -351,7 +319,7 @@
           <span class="num" aria-hidden="true">1</span>
           <div>
             <h3>내려받기</h3>
-            <p>원하는 카드의 버튼을 누르면 사진이 저장됩니다. 폰이라면 사진 앱에 저장되니 <code>사진</code>에서 확인해 보세요.</p>
+            <p>원하는 테마의 버튼을 누르면 ZIP 파일이 저장됩니다. 압축을 풀면 PC 4K·FHD와 모바일 PNG가 들어 있습니다. 폰이라면 <code>파일</code> 앱에 저장되니 압축을 풀어 <code>사진</code>에서 확인해 보세요.</p>
           </div>
         </li>
         <li class="step">
@@ -365,7 +333,7 @@
           <span class="num" aria-hidden="true">3</span>
           <div>
             <h3>한 사람에게 나누기</h3>
-            <p>카톡 프로필이나 친구에게 보내 보세요. 오늘 마음이 무거운 분께는 짧은 한 장이 오래 남습니다.</p>
+            <p>받은 바탕화면을 카톡으로 보내 보세요. 오늘 마음이 무거운 분께는 짧은 말씀 한 장이 오래 남습니다.</p>
           </div>
         </li>
       </ol>
@@ -392,43 +360,11 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 7c0-2 1.6-3.5 4-3.5 0 2.4-1.6 3.5-4 3.5zM12 12c0-2-1.6-3.5-4-3.5 0 2.4 1.6 3.5 4 3.5z" fill="none" stroke="#2F4F4F" stroke-width="1.5" stroke-linecap="round"/></svg>
       틈나면 아멘
     </div>
-    <p>바탕화면과 카드는 비상업적 무료 나눔을 위해 직접 만들었습니다. 다시 팔지 않습니다. 영어 말씀은 퍼블릭 도메인 역본(WEB)을 씁니다.</p>
+    <p>바탕화면은 비상업적 무료 나눔을 위해 직접 만들었습니다. 다시 팔지 않습니다. 한글 말씀은 퍼블릭 도메인 역본인 개역한글판(대한성서공회, 1961)을, 영어 말씀은 퍼블릭 도메인 역본(WEB)을 씁니다.</p>
     <p>광고·후원 요청·개인정보 수집이 없고, 로그인·쿠키·추적 도구를 쓰지 않습니다. 이 페이지는 정적 파일만으로 열립니다.</p>
     <p class="copy">© 2026 틈나면 아멘 · 마지막 업데이트 2026년 12월</p>
   </div>
 </footer>
 
-<script>
-  // 파일이 올라오면 카드가 알아서 '내려받기' 상태로 바뀝니다.
-  // (assets 폴더에 PNG를 넣고 push만 하면 버튼이 열립니다.)
-  (function () {
-    var links = document.querySelectorAll('a[data-file]');
-    links.forEach(function (a) {
-      fetch(a.getAttribute('data-file'), { method: 'HEAD', cache: 'no-store' })
-        .then(function (res) {
-          if (!res.ok) return;
-          a.href = a.getAttribute('data-file');
-          a.hidden = false;
-          var card = a.closest('.card');
-          if (!card) return;
-          card.classList.add('is-ready');
-          card.querySelectorAll('.soon').forEach(function (el) { el.hidden = true; });
-          card.querySelectorAll('.badge').forEach(function (el) {
-            el.textContent = '무료';
-            el.classList.add('badge--ready');
-          });
-          var img = card.querySelector('img[data-preview]');
-          var pv = card.getAttribute('data-preview');
-          if (img && pv) {
-            img.src = pv;
-            img.hidden = false;
-            var mock = card.querySelector('.mock');
-            if (mock) mock.hidden = true;
-          }
-        })
-        .catch(function () { /* 아직 파일이 없으면 '준비 중'으로 둡니다. */ });
-    });
-  })();
-</script>
 </body>
 </html>
