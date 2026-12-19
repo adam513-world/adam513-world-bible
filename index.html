@@ -223,6 +223,29 @@
   }
   .note svg{width:16px;height:16px;flex:none;margin-top:4px}
 
+  /* ---------- event card promo ---------- */
+  .promo{padding:26px 0 0}
+  .promo__card{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    text-decoration:none;padding:20px 22px;border-radius:20px;
+    background:linear-gradient(150deg,#2F4F4F 0%,#22393A 100%);
+    color:#F4F0E6;box-shadow:0 18px 40px -32px rgba(34,57,58,.9);
+    transition:transform .15s ease;
+  }
+  .promo__card:hover{transform:translateY(-1px)}
+  .promo__eyebrow{display:block;margin-bottom:3px;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold-soft)}
+  .promo__card strong{display:block;font-family:var(--serif);font-size:19px;line-height:1.4;color:#FBF6EA;letter-spacing:-0.01em}
+  .promo__desc{display:block;margin-top:3px;font-size:13px;line-height:1.55;color:rgba(244,240,230,.82)}
+  .promo__go{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+    padding:11px 16px;border-radius:999px;background:var(--gold);color:#231d05;
+    font-size:13px;font-weight:700;line-height:1.2;
+  }
+  @media (max-width:560px){
+    .promo__card{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 18px}
+    .promo__go{align-self:stretch}
+  }
+
   /* ---------- steps ---------- */
   .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
   .step{display:flex;gap:14px;align-items:flex-start}
@@ -301,6 +324,7 @@
     <p class="sub">매일 <b>새벽 5:50</b> · <b>밤 9:30</b>, 짧은 영상 한 편과 함께</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://www.youtube.com/channel/UCvMhRtJfQlYCxEBFiJGXOAg?sub_confirmation=1" target="_blank" rel="noopener">유튜브 채널 구독하기</a>
+      <a class="btn btn-gold" href="./cards.html">✨ 이벤트 카드 만들기 (샘플)</a>
       <a class="btn btn-ghost" href="#gift">이달의 선물 보기</a>
     </div>
     <p class="fineprint"><span>광고 없음</span><span>회원가입 없음</span><span>쿠키·추적 없음</span></p>
@@ -308,6 +332,19 @@
 </header>
 
 <main>
+  <section class="promo" aria-label="이벤트 카드 만들기">
+    <div class="wrap">
+      <a class="promo__card" href="./cards.html">
+        <span class="promo__text">
+          <span class="promo__eyebrow">New · Sample</span>
+          <strong>✨ 이벤트 카드 만들기 (샘플)</strong>
+          <span class="promo__desc">이름과 짧은 문구를 넣어 감사·성탄·기도 카드와 반짝이는 GIF 카드를 직접 만들어 보세요.</span>
+        </span>
+        <span class="promo__go" aria-hidden="true">만들어 보기 →</span>
+      </a>
+    </div>
+  </section>
+
   <section id="gift">
     <div class="wrap wrap--wide">
       <p class="eyebrow">Free Gift</p>
